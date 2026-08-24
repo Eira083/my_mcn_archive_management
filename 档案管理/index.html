@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="供应商管理平台档案查看、资料修改与变更审核交互原型">
+  <meta name="robots" content="noindex,nofollow">
+  <title>供应商档案 - 供应商管理平台</title>
+  <link rel="icon" href="assets/20260817-icon.png">
+  <link rel="stylesheet" href="styles.css?v=10">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+
+  <header class="platform-header">
+    <a class="platform-brand" href="./" aria-label="斗鱼供应商管理平台">
+      <img src="assets/20260817-icon.png" alt="">
+      <strong>斗鱼 · 供应商管理平台</strong>
+    </a>
+    <nav class="header-tools" aria-label="用户工具">
+      <span class="header-tool"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8a5 5 0 0 1 10 0v4l2 2H3l2-2V8Zm3 8h4"/></svg>消息</span>
+      <span class="header-tool"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 11V9a6 6 0 0 1 12 0v2M4 11H2v4h4v-4H4Zm12 0h2v4h-4v-4h2Z"/></svg>客服</span>
+      <span class="header-welcome">欢迎回来！武汉星海互娱文化传媒有限公司 管理员</span>
+      <span class="security-state" id="securityState">身份待验证</span>
+      <img src="assets/20260817-头像.jpg" alt="陈运营头像">
+      <span>用户 49474824</span>
+      <button type="button" id="logoutButton">登出</button>
+    </nav>
+  </header>
+
+  <div class="platform-layout">
+    <aside class="platform-sidebar" aria-label="供应商管理导航">
+      <div class="sidebar-root is-active">
+        <span class="nav-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17h14M5 17V5h10v12M8 8h1m2 0h1m-4 3h1m2 0h1"/></svg></span>
+        <span>供应商档案</span>
+        <svg class="nav-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+      </div>
+      <div class="sidebar-subtabs">
+        <span class="is-active">基本档案</span>
+        <span>徽章标识</span>
+      </div>
+      <div class="sidebar-link">
+        <span class="nav-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7" cy="7" r="3"/><circle cx="14" cy="9" r="2"/><path d="M2 17c0-4 2-6 5-6s5 2 5 6m0 0c0-2 1-4 3-4 2 0 3 2 3 4"/></svg></span>
+        <span>旗下公会管理</span>
+      </div>
+      <div class="sidebar-link is-open">
+        <span class="nav-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h12v3H4zm0 5h8v3H4zm0 5h6v2H4zM15 10v6m-3-3h6"/></svg></span>
+        <span>结算中心</span>
+        <svg class="nav-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+      </div>
+      <div class="sidebar-grid">
+        <span>预存发票</span><span>优先结算</span>
+        <span>直播收益<i></i></span><span>官签收益</span>
+        <span>退转费用</span><span>陪玩订单<i></i></span>
+        <span>主播推广<i></i></span><span>UP视频<i></i></span>
+        <span>对账管理</span><span>财务账号设置</span>
+      </div>
+      <div class="sidebar-link">
+        <span class="nav-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h9l3 3v11H4zM13 3v4h4M7 11h6m-6 3h5"/></svg></span>
+        <span>合同管理</span>
+      </div>
+      <div class="sidebar-link">
+        <span class="nav-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7" cy="6" r="3"/><circle cx="14" cy="8" r="2"/><path d="M2 17c0-4 2-6 5-6s5 2 5 6m5 0c0-3-1-5-4-5"/></svg></span>
+        <span>团队管理</span>
+      </div>
+    </aside>
+
+    <main class="platform-main" id="main-content">
+    <section class="auth-gate" id="authGate" aria-labelledby="authTitle">
+      <div class="auth-panel">
+        <span class="auth-icon">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 14V9a7 7 0 0 1 14 0v5M6 14h20v15H6z"/><path d="M16 20v4"/></svg>
+        </span>
+        <h1 id="authTitle">验证身份后查看供应商档案</h1>
+        <p>为保护企业资料信息，本次访问需要完成短信验证。</p>
+        <form class="auth-form" id="authForm">
+          <label for="authPhone">验证手机号</label>
+          <div class="phone-input auth-phone">
+            <select aria-label="验证手机号国家或地区代码" disabled><option>中国大陆 +86</option></select>
+            <input id="authPhone" value="138 **** 2648" readonly>
+          </div>
+          <label for="authCode">短信验证码</label>
+          <div class="input-action">
+            <input id="authCode" inputmode="numeric" maxlength="6" placeholder="请输入 6 位验证码" autocomplete="one-time-code">
+            <button class="code-button" type="button" id="sendAuthCode">获取验证码</button>
+          </div>
+          <p class="auth-hint">原型演示验证码为 123456</p>
+          <p class="field-error" id="authError" role="alert"></p>
+          <button class="primary-button auth-submit" type="submit" id="verifyIdentity">验证并进入档案</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="archive-app" id="archiveApp" hidden>
+      <div class="app-shell archive-shell">
+        <div class="archive-sticky-head">
+          <section class="page-intro" aria-labelledby="archiveTitle">
+            <div>
+              <h1 id="archiveTitle">供应商档案</h1>
+              <p>统一社会信用代码：<span>91420100MA49Q6BM7U</span></p>
+            </div>
+            <div class="archive-toolbar">
+              <span class="archive-status is-approved" id="archiveStatus">审核通过</span>
+              <button class="secondary-button" type="button" id="cancelEdit" hidden>取消修改</button>
+              <button class="primary-button" type="button" id="editArchive">修改档案</button>
+              <button class="primary-button" type="button" id="submitChanges" hidden>提交变更审核</button>
+            </div>
+          </section>
+
+          <aside class="step-panel archive-nav" aria-label="供应商档案分类">
+            <div class="step-panel-head">
+              <span>档案分类</span>
+              <strong>5 类资料</strong>
+            </div>
+            <nav>
+              <ul class="step-list" id="archiveTabs">
+                <li><button class="is-active" type="button" data-tab="cooperation"><span class="step-index">1</span><span><strong>合作类型</strong><small>业务方向</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></button></li>
+                <li><button type="button" data-tab="qualification"><span class="step-index">2</span><span><strong>资质认证</strong><small>企业与法人资料</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></button></li>
+                <li><button type="button" data-tab="bank"><span class="step-index">3</span><span><strong>银行账户</strong><small>对公结算信息</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></button></li>
+                <li><button type="button" data-tab="operator"><span class="step-index">4</span><span><strong>运营负责人</strong><small>日常业务联系人</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></button></li>
+                <li><button type="button" data-tab="business"><span class="step-index">5</span><span><strong>经营情况</strong><small>经营与证明材料</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></button></li>
+              </ul>
+            </nav>
+            <div class="archive-help">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.3 1.7c-1.2 1.1-1.8 1.5-1.8 3.3m0 3h.01"/></svg>
+              <span><strong>资料变更说明</strong><small>审核期间原生效档案保持不变</small></span>
+            </div>
+          </aside>
+
+          <div class="change-banner" id="changeBanner" hidden>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5m0-8h.01"/></svg>
+            <span><strong>仅提交本次变更内容</strong><small>未修改字段不会进入审核任务，已修改 0 项</small></span>
+            <b id="changeCount">0 项变更</b>
+          </div>
+        </div>
+
+        <div class="workspace archive-workspace">
+          <section class="form-stage archive-stage" aria-live="polite">
+            <div id="archiveContent"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <dialog class="image-preview-dialog file-preview-dialog" id="imagePreviewDialog">
+    <header>
+      <div><h2 id="imagePreviewTitle">查看文件</h2><p id="imagePreviewMeta"></p></div>
+      <button type="button" id="closeImagePreview" aria-label="关闭文件预览"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+    </header>
+    <div class="image-preview-stage file-preview-stage" id="filePreviewStage">
+      <img id="imagePreviewContent" src="assets/20260817-icon.png" alt="" hidden>
+      <iframe id="pdfPreviewFrame" title="PDF 文件预览" hidden></iframe>
+      <div class="mock-document-preview" id="mockDocumentPreview" hidden></div>
+    </div>
+  </dialog>
+
+  <dialog class="confirm-dialog" id="confirmDialog">
+    <h2 id="confirmTitle">确认操作</h2>
+    <p id="confirmText"></p>
+    <div>
+      <button class="secondary-button" type="button" id="confirmCancel">取消</button>
+      <button class="danger-button" type="button" id="confirmAction">确认</button>
+    </div>
+  </dialog>
+
+  <script src="business-scope.config.js"></script>
+  <script src="app.js?v=12"></script>
+</body>
+</html>
