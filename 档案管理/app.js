@@ -511,6 +511,7 @@ function inputField(path, label, options = {}) {
     options.readonly ? "readonly" : "",
     options.min ? `min="${options.min}"` : "",
     options.max ? `max="${options.max}"` : "",
+    options.step ? `step="${options.step}"` : "",
     options.maxlength ? `maxlength="${options.maxlength}"` : ""
   ].join(" ");
   const control = tag === "textarea" ? `<textarea ${attrs}>${esc(value)}</textarea>` : `<input ${attrs} value="${esc(value)}">`;
@@ -577,19 +578,19 @@ function changeImpactNotice() {
   const { companyChanged, legalChanged, requiresReverify } = state.changeDetection;
   if (!companyChanged && !legalChanged) return "";
   let title = "法定代表人发生变更";
-  let summary = "企业名称未变化，但法定代表人已变更。请公会管理员重新提交完整法人资料。";
-  let items = ["法人姓名、三张身份证照片、身份证号、手机号、邮箱、联系地区和详细地址已置空。"];
+  let summary = "企业名称未变化，但法定代表人已变更。请公会管理员补充新法人的其余资料。";
+  let items = ["法人姓名已由企业验真回填；三张身份证照片、身份证号、手机号、邮箱、联系地区和详细地址已置空。"];
   const licenseItem = state.businessLicenseReuploaded && !requiresReverify
     ? "新营业执照已上传并完成重新验真。"
     : "营业执照已置空，请上传新营业执照并重新验真。";
   if (companyChanged && legalChanged) {
     title = "企业名称与法定代表人同时变更";
-    summary = "请公会管理员同时更新企业名称变更材料、营业执照、基本账户资料及完整法人资料。";
+    summary = "请公会管理员同时更新企业名称变更材料、营业执照、基本账户资料及新法人的其余资料。";
     items = [
       licenseItem,
       "请提交三份加盖要求公章的企业名称变更 PDF 文件。",
       "基本存款账户编号及证明已置空，请重新填写和上传。",
-      "法定代表人信息已全部置空，请按新法人信息重新填写。"
+      "法人姓名已由企业验真回填；其余法定代表人信息已置空，请按新法人信息重新填写。"
     ];
   } else if (companyChanged) {
     title = "企业名称变更，法定代表人未变更";
@@ -666,7 +667,7 @@ function qualificationEdit() {
       ${inputField("qualification.companyName", "企业名称", { readonly: true, hint: "由企业验真结果回填" })}
       ${inputField("qualification.licenseStampDate", "营业执照盖章时间", { type: "date", max: nowDate })}
       ${regionField("qualification.registerRegion", "注册地", false, false)}
-      ${inputField("qualification.registeredCapital", "注册资本", { type: "number", suffix: "万元", readonly: true, hint: "由企业验真结果回填" })}
+      ${inputField("qualification.registeredCapital", "注册资本", { type: "number", suffix: "万元", min: "0.01", step: "0.01", placeholder: "请输入注册资本" })}
       ${inputField("qualification.registeredAddress", "注册地址", { readonly: true, span: true })}
       ${inputField("qualification.businessScope", "经营范围", { textarea: true, readonly: true, span: true })}</div>`) +
     companyChangeDocumentsEdit() +
@@ -678,7 +679,7 @@ function qualificationEdit() {
       ${uploadField("qualification.legalIdBack", "身份证国徽面", ".jpg,.jpeg,.png", 1, "清晰完整，无遮挡；支持 JPG、PNG 或 JPEG，文件不超过 1MB")}
       ${uploadField("qualification.legalIdHandheld", "手持身份证人像面", ".jpg,.jpeg,.png", 1, "清晰完整，无遮挡；支持 JPG、PNG 或 JPEG，文件不超过 1MB")}
       <div class="field-grid-spacer" aria-hidden="true"></div>
-      ${inputField("qualification.legalName", "法人姓名", { hint: "请填写真实姓名，提交时须与企业验真结果一致" })}
+      ${inputField("qualification.legalName", "法人姓名", { readonly: true, hint: "由企业验真结果回填，不可人工修改" })}
       ${inputField("qualification.legalIdNumber", "身份证号", { maxlength: 18 })}
       ${phoneField("qualification.legal", "法人手机号")}
       ${inputField("qualification.legalEmail", "法人邮箱", { type: "email" })}
@@ -962,7 +963,6 @@ function clearLegalRepresentative() {
     revokePreview(q[key]);
     q[key] = null;
   });
-  q.legalName = "";
   q.legalIdNumber = "";
   q.legalCountryCode = "+86";
   q.legalPhone = "";
@@ -1012,8 +1012,7 @@ function syncChangeDetectionFromDraft() {
     companyName: q.companyName,
     registeredAddress: q.registeredAddress,
     businessScope: q.businessScope,
-    legalName: q.legalName,
-    registeredCapital: q.registeredCapital
+    legalName: q.legalName
   };
 }
 
@@ -1036,36 +1035,31 @@ function verifyCompany(scenario) {
         companyName: "武汉星海互娱文化传媒有限公司",
         registeredAddress: "武汉市东湖新技术开发区光谷大道 77 号金融港 A3 栋 8 层",
         businessScope: "互联网信息内容多渠道分发服务；文化娱乐经纪人服务；组织文化艺术交流活动；广告设计与发布",
-        legalName: "陈嘉宁",
-        registeredCapital: "500"
+        legalName: "陈嘉宁"
       },
       invalid: {
         companyName: "武汉星海互娱文化传媒有限公司",
         registeredAddress: "武汉市东湖新技术开发区光谷大道 77 号金融港 A3 栋 8 层",
         businessScope: "文化娱乐经纪人服务；组织文化艺术交流活动；广告制作与发布",
-        legalName: "陈嘉宁",
-        registeredCapital: "500"
+        legalName: "陈嘉宁"
       },
       companyAndLegal: {
         companyName: "武汉星海数娱文化传媒有限公司",
         registeredAddress: "武汉市江汉区建设大道 568 号新世界国贸大厦 32 层",
         businessScope: "互联网信息内容多渠道分发服务；文化娱乐经纪人服务；组织文化艺术交流活动",
-        legalName: "林书雅",
-        registeredCapital: "800"
+        legalName: "林书雅"
       },
       companyOnly: {
         companyName: "武汉星海数娱文化传媒有限公司",
         registeredAddress: "武汉市江汉区建设大道 568 号新世界国贸大厦 32 层",
         businessScope: "互联网信息内容多渠道分发服务；文化娱乐经纪人服务；组织文化艺术交流活动",
-        legalName: "陈嘉宁",
-        registeredCapital: "800"
+        legalName: "陈嘉宁"
       },
       legalOnly: {
         companyName: "武汉星海互娱文化传媒有限公司",
         registeredAddress: "武汉市东湖新技术开发区光谷大道 77 号金融港 A3 栋 8 层",
         businessScope: "互联网信息内容多渠道分发服务；文化娱乐经纪人服务；组织文化艺术交流活动；广告设计与发布",
-        legalName: "林书雅",
-        registeredCapital: "500"
+        legalName: "林书雅"
       }
     };
     const company = scenarios[scenario] || scenarios.valid;
@@ -1074,11 +1068,12 @@ function verifyCompany(scenario) {
     const legalChanged = company.legalName !== state.approved.qualification.legalName;
     const firstCompanyDetection = companyChanged && !state.changeDetection.companyChanged;
     const firstLegalDetection = legalChanged && !state.changeDetection.legalChanged;
-    ["companyName", "registeredAddress", "businessScope", "registeredCapital"].forEach(key => {
+    ["companyName", "registeredAddress", "businessScope"].forEach(key => {
       state.draft.qualification[key] = company[key];
     });
     if (firstCompanyDetection) clearCompanyDependencies();
     if (firstLegalDetection) clearLegalRepresentative();
+    state.draft.qualification.legalName = company.legalName;
     const requiresReverify = companyChanged && !state.businessLicenseReuploaded;
     state.changeDetection = { companyChanged, legalChanged, requiresReverify };
     state.verifiedCompany = requiresReverify ? null : clone(company);
@@ -1115,6 +1110,7 @@ function validatePath(path, show = false) {
   if (!message && path.endsWith("performanceLicenseName") && value !== state.draft.qualification.companyName) message = "许可证名称须与企业名称完全一致";
   if (!message && path.endsWith("performanceLicenseExpiry") && (!value || new Date(`${value}T23:59:59`) <= new Date())) message = "请选择晚于今天的许可证到期日期";
   if (!message && path.endsWith("legalName") && state.verifiedCompany?.legalName && value !== state.verifiedCompany.legalName) message = "法人姓名须与企业验真结果一致";
+  if (!message && path === "qualification.registeredCapital" && (Number(value) <= 0 || !/^\d+(\.\d{1,2})?$/.test(String(value)))) message = "请输入大于 0、最多两位小数的注册资本";
   if (!message && path.endsWith("legalIdNumber") && !/^\d{17}[\dXx]$/.test(value)) message = "请输入正确的 18 位身份证号";
   if (!message && (path.endsWith("legalPhone") || path === "operator.phone")) {
     const codePath = path.endsWith("legalPhone") ? "qualification.legalCountryCode" : "operator.countryCode";
